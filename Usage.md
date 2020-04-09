@@ -86,7 +86,7 @@ test_array.reshape({4,2,2});
 /*
 test_array now resembles an array of the form
 [[[1, 2],
- [3, 4]],
+  [3, 4]],
 
  [[5, 6],
   [7, 8]],

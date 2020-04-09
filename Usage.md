@@ -46,7 +46,14 @@ To actually get the data out in a usable manner, it must then retrieved from the
 ```cpp
 exdir::Array data_array = data.retrieve_data<double>();
 ```
-From the Array, the data can be accessed in place, or be transferred to the users preferred object.
+From the Array, the data can be accessed in place, or be transferred to the users preferred object. Once the data has been retrieved and copied into the Array, the data in the Dataset object is erased to conserve memory. If you wish to load another Array with the same data, you must first re-load the data into the array, using
+```cpp
+data.load_data();
+```
+Alternatively, if data has been loaded (which can be verified with the method ```data.data_loaded()``` which returns true if data is retrievable), you can clear the data from the array using
+```cpp
+data.clear_data();
+```
 
 Creation of a new Dataset also requires an exdir::Array object. Assuming the Array already exists, then one uses
 ```cpp

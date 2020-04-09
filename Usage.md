@@ -85,13 +85,13 @@ An index value can be passed directly to the operator, or they can be put into a
 test_array.reshape({4,2,2});
 /*
 test_array now resembles an array of the form
-[[[1, 2],
-  [3, 4]],
+[[[ 1,  2],
+  [ 3,  4]],
 
- [[5, 6],
-  [7, 8]],
+ [[ 5,  6],
+  [ 7,  8]],
 
- [[9, 10],
+ [[ 9, 10],
   [11, 12]],
 
  [[13, 14],

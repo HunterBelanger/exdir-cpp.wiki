@@ -62,7 +62,43 @@ group2.create_dataset("dataset_name", data_array_2);
 where ```data_array_2``` is of type exdir::Array. It should be noted that this method does not return a Dataset object of the newly created Dataset. If you would like to further access the dataset (to add attributes for example), you must first get the object with ```exdir::Dataset data_2 = group1.get_dataset("dataset_name");```.
 
 ## Arrays
-Coming soon...
+Arrays are multi-dimensional objects, used to send and receive data from exdir::Dataset objects. They are similar to Numpy Arrays which exist in Python. The data is stored in a 1D vector, and the linear index is calculated from the provided indicies depending on whether the stored ypedata is C-contiguous, or Fortran-contiguous. An array can be obtained from a Dataset, but can also be created from an std::vector.
+```cpp
+std::vector<int> array_data { 1,  2,  3,  4,
+                              5,  6,  7,  8,
+                              9, 10, 11, 12,
+                             13, 14, 15, 16};
+
+std::vector<size_t> array_shape {4,4};
+bool array_c_contiguous = true;
+exdir::DType array_dtype = exdir::DType::INT64;
+exdir::Array<int> test_array(array_data, array_shape, array_dtype, array_c_contiguous);
+```
+This example creates a 4x4 matrix of integers. The shape is defined by a vector of type size_t, with one element per dimension. Once created, elements can be accessed using the () operator:
+```cpp
+int array_element = test_array(2,2); // array_element = 11 based on the previous array
+std::vector<size_t> indicies {2,2};
+int array_element_2 = test_array(indicies); // array_element_2 = 11 as well
+```
+An index value can be passed directly to the operator, or they can be put into a vector and sent in a single object. There must be one index per dimension of the Array. If this is not the case, an error will be thrown. The data may also be accessed by the linear index using the [] operator. Like a Numpy array, an exdir::Array may also be reshaped by passing a new vector of size_t objects, and it must correspond to a linear array of the same number of elements
+```cpp
+test_array.reshape({4,2,2});
+/*
+test_array now resembles an array of the form
+[[[1, 2],
+ [3, 4]],
+
+ [[5, 6],
+  [7, 8]],
+
+ [[9, 10],
+  [11, 12]],
+
+ [[13, 14],
+  [15, 16]]]
+*/
+```
+The linear index of each data element has remained the same, but an element is no longer indexed with the same values. It also required 3 arguments to index this Array with the () operator, instead of 2.
 
 ## Raws
 Raws can be accessed or created with commands similar to those of groups.

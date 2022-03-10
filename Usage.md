@@ -118,8 +118,7 @@ group2.attrs["density"] = 2.3;
 ```
 To learn more about how to use the attributes and yaml-cpp nodes, take a look at their tutorial [here](https://github.com/jbeder/yaml-cpp/wiki/Tutorial).
 
-If you make changes to attributes, they will not be saved unless you call the write() method of the object.
+If you make changes to attributes are saved on destruction of an object. If you would like to write them to dist, then you can use the `write()` method:
 ```cpp
 group2.write();
 ```
-If this is not called, the attributes will not be saved. Attributes are **NOT** saved on destruction of an object!
